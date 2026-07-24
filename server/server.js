@@ -4,85 +4,64 @@ const cors = require("cors");
 const path = require("path");
 require("dotenv").config();
 
-
 const authRoutes = require("./routes/authRoutes");
 const leadRoutes = require("./routes/leadRoutes");
 const userRoutes = require("./routes/userRoutes");
 
-
-
 const app = express();
 
 
-
-
-// Middleware
+// =======================
+// MIDDLEWARE
+// =======================
 
 app.use(
   cors({
-    origin:"http://localhost:5173",
-    credentials:true
+    origin: true,
+    credentials: true,
   })
 );
-
 
 app.use(express.json());
 
 
-
-
-
-// Uploads Folder
+// =======================
+// UPLOADS FOLDER
+// =======================
 
 app.use(
   "/uploads",
   express.static(
-    path.join(__dirname,"uploads")
+    path.join(__dirname, "uploads")
   )
 );
 
 
+// =======================
+// TEST ROUTE
+// =======================
 
-
-
-
-
-// Test Route
-
-app.get("/",(req,res)=>{
-
+app.get("/", (req, res) => {
   res.json({
-
-    success:true,
-
-    message:"LeadFlow CRM API Running 🚀"
-
+    success: true,
+    message: "LeadFlow CRM API Running 🚀",
   });
-
 });
 
 
-
-
-
-
-
-// API Routes
-
+// =======================
+// API ROUTES
+// =======================
 
 app.use(
   "/api/auth",
   authRoutes
 );
 
-
-
 app.use(
   "/api/leads",
   leadRoutes
 );
-
-
 
 app.use(
   "/api/users",
@@ -90,56 +69,41 @@ app.use(
 );
 
 
-
-
-
-
-
-
+// =======================
+// PORT
+// =======================
 
 const PORT = process.env.PORT || 5000;
 
 
-
-
-
-// MongoDB Connection
-
+// =======================
+// MONGODB CONNECTION
+// =======================
 
 mongoose
-.connect(process.env.MONGO_URI)
-.then(()=>{
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+
+    console.log("✅ MongoDB Connected");
 
 
-console.log("✅ MongoDB Connected");
+    app.listen(
+      PORT,
+      () => {
+        console.log(
+          `🚀 Server Running on PORT ${PORT}`
+        );
+      }
+    );
 
+  })
+  .catch((err) => {
 
+    console.log(
+      "❌ Database Error:",
+      err.message
+    );
 
-app.listen(
-PORT,
-()=>{
+    process.exit(1);
 
-console.log(
-`🚀 Server Running on http://localhost:${PORT}`
-);
-
-}
-
-);
-
-
-
-})
-.catch((err)=>{
-
-
-console.log(
-"❌ Database Error:",
-err.message
-);
-
-
-process.exit(1);
-
-
-});
+  });

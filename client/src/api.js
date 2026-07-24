@@ -3,7 +3,7 @@ import axios from "axios";
 const baseURL =
   window.location.hostname === "localhost"
     ? "http://localhost:5000/api"
-    : "https://threejs-mern-assignment.onrender.com/api"; // Deployment ke baad change kar denge
+    : "https://assigment-cduo.onrender.com/api";
 
 const API = axios.create({
   baseURL,
