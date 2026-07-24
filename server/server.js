@@ -4,46 +4,142 @@ const cors = require("cors");
 const path = require("path");
 require("dotenv").config();
 
+
 const authRoutes = require("./routes/authRoutes");
-const objectRoutes = require("./routes/objectRoutes");
+const leadRoutes = require("./routes/leadRoutes");
+const userRoutes = require("./routes/userRoutes");
+
+
 
 const app = express();
 
-// CORS FIX
-app.use(cors());
+
+
+
+// Middleware
+
+app.use(
+  cors({
+    origin:"http://localhost:5173",
+    credentials:true
+  })
+);
+
 
 app.use(express.json());
 
-// uploads folder access
+
+
+
+
+// Uploads Folder
+
 app.use(
   "/uploads",
-  express.static(path.join(__dirname, "uploads"))
+  express.static(
+    path.join(__dirname,"uploads")
+  )
 );
 
-// test route
-app.get("/", (req, res) => {
+
+
+
+
+
+
+// Test Route
+
+app.get("/",(req,res)=>{
+
   res.json({
-    message: "3D MERN API running",
+
+    success:true,
+
+    message:"LeadFlow CRM API Running 🚀"
+
   });
+
 });
 
-// routes
-app.use("/api/auth", authRoutes);
-app.use("/api/objects", objectRoutes);
 
-// mongodb connect
+
+
+
+
+
+// API Routes
+
+
+app.use(
+  "/api/auth",
+  authRoutes
+);
+
+
+
+app.use(
+  "/api/leads",
+  leadRoutes
+);
+
+
+
+app.use(
+  "/api/users",
+  userRoutes
+);
+
+
+
+
+
+
+
+
+
 const PORT = process.env.PORT || 5000;
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB connected");
 
-    app.listen(PORT, () => {
-      console.log(`Server running on ${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error("DB error", err.message);
-    process.exit(1);
-  });
+
+
+
+// MongoDB Connection
+
+
+mongoose
+.connect(process.env.MONGO_URI)
+.then(()=>{
+
+
+console.log("✅ MongoDB Connected");
+
+
+
+app.listen(
+PORT,
+()=>{
+
+console.log(
+`🚀 Server Running on http://localhost:${PORT}`
+);
+
+}
+
+);
+
+
+
+})
+.catch((err)=>{
+
+
+console.log(
+"❌ Database Error:",
+err.message
+);
+
+
+process.exit(1);
+
+
+});
